@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Campaign | BloodLink Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --main-red: #800000; --bg-light: #f4f7f6; }
+        body { background-color: var(--bg-light); font-family: 'Segoe UI', sans-serif; }
+        .admin-card { background: white; border-radius: 15px; border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .btn-save { background: var(--main-red); color: white; border-radius: 25px; padding: 10px 30px; font-weight: bold; border: none; }
+        .btn-save:hover { background: #600000; color: white; }
+        .form-label { font-weight: bold; color: #555; }
+        .preview-img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px; display: none; margin-top: 10px; }
+    </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+<link rel="stylesheet" href="dark.css">
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="mb-4">
+            </div>
+            
+            <div class="card admin-card p-4 p-md-5">
+                <h2 class="fw-bold mb-4" style="color: var(--main-red);"><i class="fas fa-bullhorn me-2"></i> Create New Campaign</h2>
+                <p class="text-muted mb-5">Fill in the details to launch a new national blood donation campaign.</p>
+
+                <form>
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Campaign Title</label>
+                            <input type="text" class="form-control rounded-pill" placeholder="e.g., World Blood Donor Day 2024">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" class="form-control rounded-pill">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Location / City</label>
+                            <input type="text" class="form-control rounded-pill" placeholder="e.g., Cairo, Egypt">
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label">Description & Goals</label>
+                            <textarea class="form-control" rows="4" style="border-radius: 15px;" placeholder="What is this campaign about?"></textarea>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label">Campaign Banner / Image</label>
+                            <input type="file" class="form-control rounded-pill" id="imgInput" accept="image/*">
+                            <img id="preview" class="preview-img">
+                        </div>
+
+                        <div class="col-12 text-end mt-4">
+                            <button type="reset" class="btn btn-light rounded-pill px-4 me-2">Clear</button>
+                            <button type="submit" class="btn btn-save">Launch Campaign</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // كود بسيط لمعاينة الصورة قبل الرفع
+    document.getElementById('imgInput').onchange = function (evt) {
+        const [file] = this.files;
+        if (file) {
+            const preview = document.getElementById('preview');
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = 'block';
+        }
+    };
+</script>
+
+<script src="darkmode.js"></script>
+<script src="forms.js"></script>
+<script src="back.js"></script>
+</body>
+</html>

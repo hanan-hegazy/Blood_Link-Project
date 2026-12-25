@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Details - BloodLink</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { 
+            --main-red: #800000; 
+            --text-gray: #666; 
+            --bg-light: #f9f9f9; 
+            --main-green: #28a745; 
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg-light); margin: 0; padding: 40px; color: #333; }
+        
+        .back-link { color: var(--main-red); text-decoration: none; font-weight: bold; margin-bottom: 20px; display: inline-block; transition: 0.3s; }
+        .back-link:hover { opacity: 0.7; transform: translateX(-5px); }
+        .back-link i { margin-right: 5px; }
+
+        .page-title { font-size: 28px; margin-bottom: 10px; }
+        .subtitle { color: var(--text-gray); margin-bottom: 30px; }
+
+        .details-wrapper { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; max-width: 1100px; }
+
+        /* Left Side: Information Card */
+        .info-card { background: white; padding: 30px; border-radius: 12px; box-shadow: var(--card-shadow); }
+        .section-header { display: flex; align-items: center; gap: 10px; color: var(--main-red); border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 20px; font-weight: bold; }
+
+        .info-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #fcfcfc; }
+        .info-label { color: var(--text-gray); display: flex; align-items: center; gap: 10px; }
+        .info-label i { width: 20px; text-align: center; }
+        .info-value { font-weight: 500; }
+
+        .badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .urgent { background: #ffebeb; color: #d00000; }
+
+        .description { margin-top: 20px; background: #fff8f8; padding: 15px; border-radius: 8px; border-left: 4px solid var(--main-red); line-height: 1.6; }
+        
+        .location-box { margin-top: 15px; font-size: 14px; color: var(--main-red); font-weight: bold; display: flex; align-items: center; gap: 5px; text-decoration: none; transition: 0.3s; }
+        .location-box:hover { text-decoration: underline; color: #b30000; }
+
+        /* Right Side: Sidebar Cards */
+        .side-card { background: white; padding: 25px; border-radius: 12px; box-shadow: var(--card-shadow); margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .requester-info { display: flex; align-items: center; gap: 15px; margin-bottom: 5px; }
+        .requester-info img { width: 50px; height: 50px; border-radius: 50%; background: #eee; object-fit: cover; }
+        
+        /* Buttons Styling */
+        .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px; border-radius: 25px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s ease; text-decoration: none; text-align: center; box-sizing: border-box; }
+        
+        .btn-call { background: var(--main-red); color: white; }
+        .btn-call:hover { background: #600000; transform: translateY(-2px); }
+
+        .btn-message { background: white; color: var(--main-red); border: 1.5px solid var(--main-red); }
+        .btn-message:hover { background: #fff1f1; transform: translateY(-2px); }
+        
+        /* Main Donate Button */
+        .btn-donate { 
+            background: var(--main-green); 
+            color: white; 
+            font-size: 18px; 
+            padding: 16px; 
+            margin-top: 5px; 
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2); 
+            border-radius: 30px;
+        }
+        .btn-donate:hover { 
+            background: #218838; 
+            transform: translateY(-3px); 
+            box-shadow: 0 6px 15px rgba(40, 167, 69, 0.3); 
+        }
+
+        .action-text { font-size: 13px; color: #777; margin: 5px 0 10px 0; line-height: 1.4; }
+
+    </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+<link rel="stylesheet" href="dark.css">
+</head>
+<body>
+
+    <h1 class="page-title">Case Details</h1>
+    <p class="subtitle">Review the patient's information and provide help if you can.</p>
+
+    <div class="details-wrapper">
+        <div class="info-card">
+            <div class="section-header"><i class="fas fa-heartbeat"></i> Patient & Case Information</div>
+            
+            <div class="info-row">
+                <span class="info-label"><i class="fas fa-user"></i> Patient Name</span>
+                <span class="info-value">Ahmed Mohamed</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label"><i class="fas fa-tint"></i> Required Blood Type</span>
+                <span class="info-value" style="color:red; font-size: 20px; font-weight: bold;">O+</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label"><i class="fas fa-box"></i> Units Needed</span>
+                <span class="info-value">2 Units</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label"><i class="fas fa-hospital"></i> Hospital Name</span>
+                <span class="info-value">Cairo University Hospital</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label"><i class="fas fa-map-marker-alt"></i> Location</span>
+                <span class="info-value">Giza, Egypt</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label"><i class="fas fa-clock"></i> Deadline</span>
+                <span class="info-value">20 May 2024</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label"><i class="fas fa-exclamation-circle"></i> Urgency</span>
+                <span class="info-value"><span class="badge urgent">Urgent Case</span></span>
+            </div>
+
+            <div class="description">
+                <strong>Medical Description:</strong><br>
+                Ahmed is undergoing heart surgery and needs blood units urgently. Please contact the requester if you are available to donate today.
+            </div>
+            
+            <a href="https://maps.google.com" target="_blank" class="location-box">
+                <i class="fas fa-directions"></i> Get Directions to Hospital
+            </a>
+        </div>
+
+        <div class="side-content">
+            <div class="side-card">
+                <div class="section-header" style="font-size: 14px; border-bottom: none; margin-bottom: 10px; padding-bottom: 0;">
+                    <i class="fas fa-phone-alt"></i> Contact Person
+                </div>
+                <div class="requester-info">
+                    <img src="https://via.placeholder.com/50" alt="Omar">
+                    <div>
+                        <strong style="font-size: 15px;">Omar Hassan</strong><br>
+                        <small style="color: #888;">Family Member</small>
+                    </div>
+                </div>
+                <a href="tel:+201012345678" class="btn btn-call"><i class="fas fa-phone"></i> Call Now</a>
+                <a href="https://wa.me/201012345678" class="btn btn-message"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+
+            <div class="side-card" style="border-top: 4px solid var(--main-green);">
+                <div class="section-header" style="font-size: 14px; color: var(--main-green); border-bottom: none; margin-bottom: 5px; padding-bottom: 0;">
+                    <i class="fas fa-check-double"></i> Ready to help?
+                </div>
+                <p class="action-text">By clicking below, you notify the hospital that you are coming to donate.</p>
+                
+                <a href="donation_confirmation.html" class="btn btn-donate">
+                    <i class="fas fa-hand-holding-heart"></i> I Will Donate
+                </a>
+            </div>
+        </div>
+    </div>
+
+<script src="darkmode.js"></script>
+<script src="back.js"></script>
+</body>
+</html>

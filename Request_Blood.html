@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood | BloodLink</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="dark.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        
+        /* ================= NAVBAR (Fixed as requested) ================= */
+        .navbar {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 80px;
+  background-color: #800000;
+  width: 100%;
+  height: 70px;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  direction: ltr;
+  overflow: visible;
+}
+
+/* ================= BRAND ================= */
+.logo {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.brand-name {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ================= NAV LINKS ================= */
+.navbar nav {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+
+.navbar nav a {
+  color: #f0f0f0;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  transition: 0.3s;
+}
+
+.navbar nav a:hover {
+  color: #000000;
+}
+
+/* ================= EXTRA AREA ================= */
+.nav-extra {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* المسافة الموحدة بين العناصر */
+  direction: ltr;
+}
+
+/* ================= BUTTON ================= */
+.home-page-btn {
+  background-color: white;
+  display: inline-block;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.home-page-btn a {
+    color: #800000;
+    text-decoration: none;
+}
+
+/* ================= PROFILE ICON ================= */
+.profile-icon-link {
+    color: white;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.profile-icon-link:hover {
+    color: #cccccc;
+}
+
+/* ================= LOGIN DROPDOWN ================= */
+.login-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-btn {
+  color: rgb(243, 239, 239);
+  font-size: 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: 0.2s;
+}
+
+.login-btn:hover {
+  color: #000000;
+}
+
+.login-options {
+  display: none;
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: rgb(11, 11, 11);
+  min-width: 170px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  overflow: hidden;
+  z-index: 2000;
+}
+
+.login-options a {
+  display: block;
+  padding: 10px 12px;
+  text-decoration: none;
+  color: #ffffff; 
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.login-options a:hover {
+  background: #333;
+  color: #800000;
+}
+.show-menu {
+  display: flex; 
+}
+        /* --- Page Layout --- */
+        .page-content-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 100px 20px 60px;
+        }
+
+        .main-card {
+            background: #fff;
+            width: 100%;
+            max-width: 700px; /* Wider for the request form */
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+        }
+
+        .image-banner {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(rgba(139, 0, 0, 0.6), rgba(139, 0, 0, 0.6)), url('2.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .image-banner h2 { font-weight: 800; font-size: 30px; margin: 0; }
+
+        .card-body { padding: 30px 40px; }
+
+        .section-title {
+            color: #8B0000;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 25px 0 15px;
+            border-left: 4px solid #8B0000;
+            padding-left: 10px;
+        }
+
+        /* --- Form Elements --- */
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fdfdfd;
+            font-size: 14px;
+        }
+
+        .flex-row { display: flex; gap: 15px; }
+        .flex-row div { flex: 1; }
+
+        /* --- Urgency Levels Styling --- */
+        .urgency-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+            background: #fff5f5;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .urgency-item {
+            flex: 1;
+            text-align: center;
+            font-size: 12px;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            background: white;
+        }
+
+        .urgency-item i { display: block; font-size: 20px; margin-bottom: 5px; }
+        .low { color: #28a745; }
+        .medium { color: #fd7e14; }
+        .high { color: #dc3545; }
+
+        button.submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        button.submit-btn:hover { background: #610000; transform: translateY(-2px); }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 0 5%;
+    justify-content: center;
+  }
+  .hero-content {
+    max-width: 80%;
+    text-align: center;
+    align-items: center;
+  }
+  .hero-content button {
+    align-self: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+  }
+  .hero-image {
+      display: none;
+  }
+  .donation-hero .hero-content {
+      width: 100%;
+  }
+}
+    </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+</head>
+<body>
+
+
+
+<div class="page-content-wrapper">
+    <div class="main-card">
+        <div class="image-banner">
+            <h2>Request Blood</h2>
+            <p>Fill in the details to request blood. Our team will notify donors.</p>
+        </div>
+
+        <div class="card-body">
+            <form>
+                <div class="section-title">Patient / Request Details</div>
+                
+                <div class="flex-row">
+                    <div><input type="text" placeholder="Patient Name" required></div>
+                    <div><input type="number" placeholder="Age" required></div>
+                    <div>
+                        <select required>
+                            <option value="">Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex-row">
+                    <div>
+                        <select required>
+                            <option value="">Blood Group Needed</option>
+                            <option>A+</option><option>A-</option>
+                            <option>B+</option><option>B-</option>
+                            <option>O+</option><option>O-</option>
+                            <option>AB+</option><option>AB-</option>
+                        </select>
+                    </div>
+                    <div><input type="number" placeholder="Number of Units" required></div>
+                    <div>
+                        <select required>
+                            <option value="">Urgency Level</option>
+                            <option>Low</option>
+                            <option>Medium</option>
+                            <option>High (Urgent)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <input type="text" placeholder="Hospital / Organization Name" required>
+                
+                <div class="flex-row">
+                    <div><input type="text" placeholder="Address" required></div>
+                    <div><input type="text" placeholder="City" required></div>
+                </div>
+
+                <div class="flex-row">
+                    <div><input type="text" placeholder="Contact Person" required></div>
+                    <div><input type="tel" placeholder="Phone Number" required></div>
+                </div>
+
+                <textarea placeholder="Additional Notes (Optional)" rows="3"></textarea>
+
+                <div class="section-title">Urgency Levels Guide</div>
+                <div class="urgency-container">
+                    <div class="urgency-item">
+                        <i class="fas fa-clock low"></i>
+                        <strong>Low</strong><br>Can wait > 24h
+                    </div>
+                    <div class="urgency-item">
+                        <i class="fas fa-exclamation-triangle medium"></i>
+                        <strong>Medium</strong><br>Needed within 24h
+                    </div>
+                    <div class="urgency-item">
+                        <i class="fas fa-bolt high"></i>
+                        <strong>High (Urgent)</strong><br>Needed immediately
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">SUBMIT REQUEST <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="darkmode.js"></script>
+
+
+<script src="forms.js"></script>
+<script src="back.js"></script>
+</body>
+</html>

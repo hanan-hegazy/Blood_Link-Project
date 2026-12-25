@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Requests | BloodLink</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --hosp-blue: #0056b3; --bg-light: #f8f9fa; }
+        body { background-color: var(--bg-light); font-family: 'Segoe UI', sans-serif; }
+        .nav-hosp { background: white; shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .request-card { border: none; border-radius: 15px; transition: 0.3s; }
+        .status-badge { font-size: 0.8rem; padding: 5px 12px; }
+    </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+<link rel="stylesheet" href="dark.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg nav-hosp py-3 shadow-sm mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="#"><i class="fas fa-hospital me-2"></i>Luxor Intl Hospital</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link active fw-bold" href="hospital_requests.html">Requests</a>
+            <a class="nav-link" href="hospital_manage_cars.html">Available Cars</a>
+            <a class="nav-link text-danger" href="login.html">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Donation Requests Tracking</h3>
+        <button class="btn btn-primary rounded-pill px-4"><i class="fas fa-plus me-2"></i>New Blood Request</button>
+    </div>
+
+    <h5 class="mb-3 text-muted">Confirmed Donors (Waiting for Transport)</h5>
+    <div class="card request-card shadow-sm mb-5">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Donor Name</th>
+                        <th>Blood Type</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ps-4 fw-bold">Ahmed Mohamed</td>
+                        <td><span class="badge bg-danger rounded-pill">A+</span></td>
+                        <td>East Bank, Luxor</td>
+                        <td><span class="badge bg-info text-dark rounded-pill status-badge">Accepted</span></td>
+                        <td>
+                            <a href="hospital_manage_cars.html" class="btn btn-dark btn-sm rounded-pill px-3">
+                                <i class="fas fa-ambulance me-1"></i> Send ZOBA
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <h5 class="mb-3 text-muted">Pending Public Requests</h5>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card request-card p-3 border-start border-warning border-4 shadow-sm">
+                <div class="d-flex justify-content-between">
+                    <h6 class="fw-bold mb-1">Request #882 - O- Needed</h6>
+                    <span class="badge bg-warning text-dark rounded-pill">Searching...</span>
+                </div>
+                <p class="small text-muted mb-2">Posted: 2 hours ago | Coverage: Luxor City</p>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-secondary rounded-pill">Edit</button>
+                    <button class="btn btn-sm btn-outline-danger rounded-pill">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="darkmode.js"></script>
+<script src="back.js"></script>
+</body>
+</html>

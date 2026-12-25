@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+ <head>
+<meta charset="UTF-8">
+<title>Campaigns | BloodLink</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* ================= CAMPAIGNS PAGE ================= */
+.campaigns-section {
+    padding: 80px 0;
+    background-color: #fcfcfc;
+}
+
+.campaigns-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.campaigns-header h2 {
+    font-size: 2.5rem;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.campaigns-header p span {
+    color: #b30000;
+    font-weight: bold;
+}
+
+/* تصميم الجريد (الشبكة) */
+.campaign-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* تصميم الكارت */
+.campaign-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: 0.3s;
+    border: 1px solid #eee;
+}
+
+.campaign-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* منطقة الصورة */
+.campaign-image {
+    height: 200px;
+    background: #800000; /* لون افتراضي لو مفيش صورة */
+    background: linear-gradient(45deg, #800000, #b30000);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Badge التاريخ */
+.date-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #fff;
+    padding: 10px 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    color: #b30000;
+    line-height: 1;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.date-badge span {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* معلومات الحملة */
+.campaign-info {
+    padding: 25px;
+}
+
+.campaign-info h3 {
+    font-size: 1.3rem;
+    color: #1a1a1a;
+    margin-bottom: 15px;
+}
+
+.location, .time {
+    font-size: 14px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+/* أيقونة اللوكيشن بالـ CSS */
+.pin-icon {
+    width: 12px;
+    height: 12px;
+    background: #b30000;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: inline-block;
+}
+
+/* زر الانضمام */
+.join-btn {
+    display: block;
+    text-align: center;
+    background: #fff;
+    color: #b30000;
+    border: 2px solid #b30000;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.join-btn:hover {
+    background: #b30000;
+    color: #fff;
+}
+
+/* ألوان مختلفة للحملات لإعطاء تنوع */
+.campaign-image.secondary { background: linear-gradient(45deg, #1a1a1a, #444); }
+.campaign-image.third { background: linear-gradient(45deg, #800000, #444); }
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 480px) {
+    .campaign-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+ <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+<link rel="stylesheet" href="dark.css">
+</head>
+ <body>
+    <section class="campaigns-section">
+    <div class="container">
+        <div class="campaigns-header">
+            <h2>Our Campaigns</h2>
+            <p>Join our upcoming blood donation camps and <span>be a hero.</span></p>
+        </div>
+
+        <div class="campaign-grid">
+            
+            <div class="campaign-card">
+                <div class="campaign-image">
+                    <div class="date-badge">25 <span>OCT</span></div>
+                </div>
+                <div class="campaign-info">
+                    <h3>Free Blood Group Checkup</h3>
+                    <p class="location">
+                        <span class="pin-icon"></span> Downtown Medical Center
+                    </p>
+                    <p class="time">09:00 AM - 04:00 PM</p>
+                    <a href="campaign-details.html" class="join-btn">Join Campaign</a>
+                </div>
+            </div>
+
+            <div class="campaign-card">
+                <div class="campaign-image secondary">
+                    <div class="date-badge">02 <span>NOV</span></div>
+                </div>
+                <div class="campaign-info">
+                    <h3>University Donation Drive</h3>
+                    <p class="location">
+                        <span class="pin-icon"></span> Central University Campus
+                    </p>
+                    <p class="time">10:00 AM - 05:00 PM</p>
+                    <a href="campaign-details.html" class="join-btn">Join Campaign</a>
+                </div>
+            </div>
+
+            <div class="campaign-card">
+                <div class="campaign-image third">
+                    <div class="date-badge">15 <span>NOV</span></div>
+                </div>
+                <div class="campaign-info">
+                    <h3>Winter Lifesaver Camp</h3>
+                    <p class="location">
+                        <span class="pin-icon"></span> City Public Park
+                    </p>
+                    <p class="time">08:00 AM - 02:00 PM</p>
+                    <a href="campaign-details.html" class="join-btn">Join Campaign</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+ <script src="darkmode.js"></script>
+<script src="back.js"></script>
+</body>
+ </html>

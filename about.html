@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | BloodLink</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="dark.css">
+    <style>
+        :root { --main-red: #8B0000; --soft-red: #fff5f5; --hover-red: #a30000; }
+        body { font-family: 'Segoe UI', sans-serif; color: #333; }
+        
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(rgba(139, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url('image/background.png');
+            background-size: cover; background-position: center;
+            background-size: cover; background-position: center;
+            height: 400px; display: flex; align-items: center; justify-content: center;
+            color: white; text-align: center;
+        }
+
+        /* Section Styling */
+        .section-padding { padding: 80px 0; }
+        .icon-box {
+            width: 70px; height: 70px; background: var(--soft-red);
+            color: var(--main-red); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; margin-bottom: 20px; transition: 0.3s;
+        }
+        .card:hover .icon-box { background: var(--main-red); color: white; }
+        
+        .mission-vision-card {
+            border: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.3s; height: 100%;
+        }
+
+        .about-img {
+            width: 100%; height: 400px; object-fit: cover;
+            border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- Hover Effect for Offers Section --- */
+        .offer-card {
+            transition: all 0.4s ease;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        
+        .offer-card i {
+            transition: all 0.4s ease;
+            display: inline-block;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px); /* الكارت يترفع لفوق */
+        }
+
+        .offer-card:hover i {
+            color: var(--hover-red) !important; /* اللون يتقل */
+            transform: scale(1.2); /* الأيقونة تكبر */
+            text-shadow: 0 5px 15px rgba(139, 0, 0, 0.3); /* ظل خفيف للأيقونة */
+        }
+
+        .offer-card:hover h4 {
+            color: var(--main-red);
+        }
+
+        .stats-bg { background-color: var(--main-red); color: white; padding: 60px 0; }
+        .feature-item i { color: var(--main-red); margin-right: 10px; }
+    .navbar {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 80px;
+  background-color: #800000;
+  width: 100%;
+  height: 70px;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  direction: ltr;
+  overflow: visible;
+}
+
+/* ================= BRAND ================= */
+.logo {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.brand-name {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ================= NAV LINKS ================= */
+.navbar nav {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+
+.navbar nav a {
+  color: #f0f0f0;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  transition: 0.3s;
+}
+
+.navbar nav a:hover {
+  color: #000000;
+}
+
+/* ================= EXTRA AREA ================= */
+.nav-extra {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* المسافة الموحدة بين العناصر */
+  direction: ltr;
+}
+
+/* ================= BUTTON ================= */
+.home-page-btn {
+  background-color: white;
+  display: inline-block;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.home-page-btn a {
+    color: #800000;
+    text-decoration: none;
+}
+
+/* ================= PROFILE ICON ================= */
+.profile-icon-link {
+    color: white;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.profile-icon-link:hover {
+    color: #cccccc;
+}
+
+/* ================= LOGIN DROPDOWN ================= */
+.login-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-btn {
+  color: rgb(243, 239, 239);
+  font-size: 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: 0.2s;
+}
+
+.login-btn:hover {
+  color: #000000;
+}
+
+.login-options {
+  display: none;
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: rgb(11, 11, 11);
+  min-width: 170px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  overflow: hidden;
+  z-index: 2000;
+}
+
+.login-options a {
+  display: block;
+  padding: 10px 12px;
+  text-decoration: none;
+  color: #ffffff; 
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.login-options a:hover {
+  background: #333;
+  color: #800000;
+}
+.show-menu {
+  display: flex; 
+}
+.main-footer {
+    background-color:  #252323f1; /* لون أحمر غامق جداً زي الصورة */
+    
+    color: #ffffff;
+    padding: 60px 0 30px;
+    font-family: 'Arial', sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 30px;
+    padding: 0 15px;
+}
+
+.footer-col h3 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    position: relative;
+    font-weight: 600;
+}
+
+.footer-col p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #cccccc; /* لون رمادي فاتح للنصوص عشان تريح العين */
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #ffffff;
+    padding-left: 5px;
+}
+
+/* تنسيق بيانات الاتصال */
+.contact-info p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.contact-info i {
+    color: #ffffff;
+    width: 20px;
+}
+
+/* أيقونات السوشيال ميديا */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-icons a {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px; /* حواف دائرية خفيفة زي الصورة */
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: #e64a19; /* لون برتقالي عند الوقوف بالماوس */
+    transform: translateY(-3px);
+}
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 0 5%;
+    justify-content: center;
+  }
+  .hero-content {
+    max-width: 80%;
+    text-align: center;
+    align-items: center;
+  }
+  .hero-content button {
+    align-self: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+  }
+  .hero-image {
+      display: none;
+  }
+  .donation-hero .hero-content {
+      width: 100%;
+  }
+}
+    </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+</head>
+<body>
+
+
+    <section class="about-hero">
+        <div class="container">
+            <h1 class="display-3 fw-bold">About BloodLine</h1>
+            <p class="lead">Bridging the Gap Between Life and Hope in Upper Egypt</p>
+        </div>
+    </section>
+
+    <section class="container section-padding">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h6 class="text-uppercase fw-bold" style="color: var(--main-red); font-size: 25px;">Why We Started</h6>
+                <h2 class="display-6 fw-bold mb-4">Our Motivation</h2>
+                <p class="text-muted mb-4">
+                    In emergency situations, seconds count. Hospitals in Upper Egypt often struggle to find donors quickly through traditional methods. <strong>BloodLine</strong> was born from the need for a fast, reliable, and central platform to connect those willing to give with those in urgent need.
+                </p>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="feature-item"><i class="fas fa-check-circle"></i> Real-time alerts</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="feature-item"><i class="fas fa-check-circle"></i> Digital Records</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="feature-item"><i class="fas fa-check-circle"></i> Location Matching</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="feature-item"><i class="fas fa-check-circle"></i> Zero Delay</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="im2.jpg" class="about-img" alt="Blood Donation Motivation">
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light section-padding">
+        <div class="container text-center">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card mission-vision-card p-4">
+                        <div class="icon-box mx-auto"><i class="fas fa-bullseye"></i></div>
+                        <h3 class="fw-bold">Our Mission</h3>
+                        <p class="text-muted">To reduce the time required to reach donors in emergencies and provide an easy, digital way for hospitals to order blood units and for donors to track urgent cases.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mission-vision-card p-4">
+                        <div class="icon-box mx-auto"><i class="fas fa-eye"></i></div>
+                        <h3 class="fw-bold">Our Vision</h3>
+                        <p class="text-muted">To become a nationwide blood donation platform that strengthens healthcare services across Egypt, fostering a culture of regular donation and community participation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section-padding">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">What BloodLine Offers</h2>
+            <div class="mx-auto" style="width: 80px; height: 3px; background: var(--main-red);"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 text-center offer-card">
+                <i class="fas fa-map-marked-alt fa-3x mb-3" style="color: var(--main-red);"></i>
+                <h4>Interactive Maps</h4>
+                <p class="text-muted">Pinpointing hospital locations and areas with blood shortages using Google Maps.</p>
+            </div>
+            <div class="col-md-4 text-center offer-card">
+                <i class="fas fa-ambulance fa-3x mb-3" style="color: var(--main-red);"></i>
+                <h4>ZOBA Services</h4>
+                <p class="text-muted">Send a hospital vehicle directly to the donor's location for convenient collection.</p>
+            </div>
+            <div class="col-md-4 text-center offer-card">
+                <i class="fas fa-bell fa-3x mb-3" style="color: var(--main-red);"></i>
+                <h4>Smart Notifications</h4>
+                <p class="text-muted">Automated system to notify appropriate donors instantly via email based on blood type.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bg text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h2 class="fw-bold">24/7</h2>
+                    <p>System Availability</p>
+                </div>
+                <div class="col-md-4">
+                    <h2 class="fw-bold">100%</h2>
+                    <p>Secure Data Encryption</p>
+                </div>
+                <div class="col-md-4">
+                    <h2 class="fw-bold">Free</h2>
+                    <p>Service for Everyone</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="footer-placeholder"></div>
+
+   <script src="darkmode.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+function toggleLoginOptions() {
+    const menu = document.getElementById("loginOptions");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+function toggleMenu() {
+    var menu = document.getElementById("nav-links");
+    menu.classList.toggle("show-menu");
+}
+</script>
+<script src="back.js"></script>
+</body>
+</html>

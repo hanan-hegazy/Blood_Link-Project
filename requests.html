@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Requests - BloodLink</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { 
+            --main-red: #800000; 
+            --text-gray: #666; 
+            --bg-light: #f4f4f4; 
+            --main-green: #28a745; 
+        }
+        
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg-light); margin: 0; padding: 20px; }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        /* Header & Search Section */
+        .header-section { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 25px; }
+        .header-section h1 { margin: 0 0 20px 0; color: var(--main-red); font-size: 24px; }
+
+        .filters { display: flex; gap: 15px; flex-wrap: wrap; }
+        .filter-group { flex: 1; min-width: 150px; }
+        .filter-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: var(--text-gray); }
+        .filter-group select, .filter-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+
+        /* Requests Grid */
+        .requests-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+
+        /* Request Card */
+        .request-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: relative; transition: 0.3s; border-left: 5px solid #ddd; }
+        .request-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .request-card.urgent { border-left-color: var(--main-red); }
+
+        .blood-type-badge { position: absolute; top: 20px; right: 20px; width: 45px; height: 45px; background: #fff1f1; color: var(--main-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; border: 1px solid var(--main-red); }
+
+        .patient-name { font-weight: bold; font-size: 18px; margin-bottom: 5px; display: block; }
+        .hospital-name { font-size: 14px; color: var(--text-gray); display: block; margin-bottom: 15px; }
+
+        .info-item { font-size: 13px; color: #555; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .info-item i { color: var(--main-red); width: 15px; text-align: center; }
+
+        .card-footer { margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .urgency-label { font-size: 11px; font-weight: bold; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; }
+        .urgency-label.urgent { background: #ffebeb; color: #d00000; }
+        
+        .btn-view { background: var(--main-red); color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-size: 13px; font-weight: bold; transition: 0.3s; }
+        .btn-view:hover { background: #600000; }
+    </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+<link rel="stylesheet" href="dark.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-section">
+            <h1><i class="fas fa-hand-holding-medical"></i> Available Blood Requests</h1>
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Blood Type</label>
+                    <select>
+                        <option>All Types</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>City</label>
+                    <select>
+                        <option>All Cities</option>
+                        <option>Cairo</option>
+                        <option>Giza</option>
+                        <option>Alexandria</option>
+                        <option>Luxor</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Search Hospital</label>
+                    <input type="text" placeholder="Hospital name...">
+                </div>
+            </div>
+        </div>
+
+        <div class="requests-grid">
+            
+            <div class="request-card urgent">
+                <div class="blood-type-badge">O+</div>
+                <span class="patient-name">Ahmed Mohamed</span>
+                <span class="hospital-name">Cairo University Hospital</span>
+                
+                <div class="info-item"><i class="fas fa-map-marker-alt"></i> Giza, Egypt</div>
+                <div class="info-item"><i class="fas fa-calendar-alt"></i> Deadline: 20 May 2024</div>
+                <div class="info-item"><i class="fas fa-tint"></i> 2 Units Needed</div>
+
+                <div class="card-footer">
+                    <span class="urgency-label urgent">Urgent</span>
+                    <a href="request_details.html" class="btn-view">View Details</a>
+                </div>
+            </div>
+
+            <div class="request-card">
+                <div class="blood-type-badge">A-</div>
+                <span class="patient-name">Sara Zaki</span>
+                <span class="hospital-name">Alexandria Specialized Hospital</span>
+                
+                <div class="info-item"><i class="fas fa-map-marker-alt"></i> Alexandria, Egypt</div>
+                <div class="info-item"><i class="fas fa-calendar-alt"></i> Deadline: 25 May 2024</div>
+                <div class="info-item"><i class="fas fa-tint"></i> 1 Unit Needed</div>
+
+                <div class="card-footer">
+                    <span class="urgency-label" style="background: #eef; color: #44a;">Normal</span>
+                    <a href="request_details.html" class="btn-view">View Details</a>
+                </div>
+            </div>
+
+            <div class="request-card">
+                <div class="blood-type-badge">B+</div>
+                <span class="patient-name">Mona Ali</span>
+                <span class="hospital-name">Luxor International Hospital</span>
+                
+                <div class="info-item"><i class="fas fa-map-marker-alt"></i> Luxor, Egypt</div>
+                <div class="info-item"><i class="fas fa-calendar-alt"></i> Deadline: 18 May 2024</div>
+                <div class="info-item"><i class="fas fa-tint"></i> 3 Units Needed</div>
+
+                <div class="card-footer">
+                    <span class="urgency-label urgent">Urgent</span>
+                    <a href="request_details.html" class="btn-view">View Details</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<script src="darkmode.js"></script>
+<script src="back.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital - Fleet Control | BloodLink</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root { --hosp-blue: #0056b3; --bg-light: #f8f9fa; }
+        body { background-color: var(--bg-light); font-family: 'Segoe UI', sans-serif; }
+        
+        .nav-hosp { background: white; shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .car-row { transition: 0.3s; cursor: pointer; }
+        .car-row:hover { background-color: #f1f8ff !important; }
+        .status-badge { width: 100px; text-align: center; }
+    </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+<link rel="stylesheet" href="dark.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg nav-hosp py-3 shadow-sm mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="#"><i class="fas fa-hospital me-2"></i>Luxor Intl Hospital</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="hospital_requests.html">Requests</a>
+            <a class="nav-link active fw-bold" href="hospital_manage_cars.html">Available Cars</a>
+            <a class="nav-link text-danger" href="login.html">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h3 class="fw-bold">Request Transport (ZOBA)</h3>
+            <p class="text-muted">Select an available vehicle to pick up the blood units.</p>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm" style="border-radius: 15px;">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4 py-3">Vehicle ID</th>
+                            <th>Driver Name</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="car-row">
+                            <td class="ps-4 fw-bold">Zoba - 01</td>
+                            <td>Captain Sayed</td>
+                            <td><span class="badge bg-success rounded-pill status-badge">Available</span></td>
+                            <td>
+                                <button class="btn btn-primary btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#assignModal">
+                                    Assign to Mission
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="car-row">
+                            <td class="ps-4 fw-bold text-muted">Zoba - 02</td>
+                            <td class="text-muted">Ahmed Ali</td>
+                            <td><span class="badge bg-secondary rounded-pill status-badge">On Mission</span></td>
+                            <td>
+                                <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" disabled>Busy</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="assignModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header border-0 px-4 pt-4">
+                <h5 class="fw-bold mb-0">Confirm Deployment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="alert alert-info border-0 rounded-3">
+                    <i class="fas fa-info-circle me-2"></i> Sending <strong>Zoba-01</strong> to donor's location.
+                </div>
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Select Donor Mission</label>
+                        <select class="form-select bg-light border-0">
+                            <option>Mission #442 - Ahmed Mohamed (A+)</option>
+                            <option>Mission #445 - Mona Aly (O-)</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-primary w-100 rounded-pill py-2 fw-bold shadow" onclick="alert('Vehicle is on the way!'); window.location.reload();">Confirm & Send Car</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="darkmode.js"></script>
+<script src="forms.js"></script>
+<script src="back.js"></script>
+</body>
+</html>

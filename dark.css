@@ -1,0 +1,33 @@
+/* الألوان الجديدة للدارك مود (أهدى وأشيك) */
+body.dark-theme {
+    --bg-color: #1a1a1a;        /* رمادي غامق بدل الأسود */
+    --text-color: #e0e0e0;      /* أبيض هادي بدل الفاقع */
+    --card-bg: #242424;         /* لون الكروت */
+    --input-bg: #333333;        /* لون الحقول في الفورم */
+    --nav-bg: #121212;
+}
+
+/* تطبيق الألوان على الفورم اللي في الصورة */
+body.dark-theme .container, 
+body.dark-theme .registration-form, 
+body.dark-theme .card {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+}
+
+/* تعديل الـ Inputs عشان تظهر في صفحة الـ Register */
+body.dark-theme input, 
+body.dark-theme select {
+    background-color: var(--input-bg) !important;
+    color: #ffffff !important;
+    border: 1px solid #444 !important;
+}
+
+body.dark-theme h2, 
+body.dark-theme h3, 
+body.dark-theme label {
+    color: var(--text-color) !important;
+}
+
+body.dark-theme { background-color: var(--bg-color) !important; color: var(--text-color); }
+body.dark-theme textarea, body.dark-theme .table { background-color: var(--input-bg) !important; color: var(--text-color) !important; --bs-table-bg: var(--card-bg); --bs-table-color: var(--text-color); }

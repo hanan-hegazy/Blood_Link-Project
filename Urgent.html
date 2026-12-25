@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urgent Blood Requests - BloodLink</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { 
+            --main-red: #800000; 
+            --bg-light: #f4f7f6;
+            --urgent-color: #d32f2f;
+        }
+        body { background-color: var(--bg-light); font-family: 'Segoe UI', sans-serif; padding-top: 20px; }
+        
+        .main-content { max-width: 1100px; margin: 40px auto; }
+
+        .section-header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        /* تنسيق كارت الحالة */
+        .request-card {
+            background: white;
+            display: grid;
+            grid-template-columns: 100px 2fr 1.5fr 1.5fr 180px;
+            align-items: center;
+            padding: 20px;
+            border: none;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--main-red);
+        }
+
+        .blood-badge {
+            background: #fff5f5;
+            border: 2px solid var(--main-red);
+            color: var(--main-red);
+            width: 75px; height: 75px;
+            border-radius: 12px;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            transition: 0.3s;
+        }
+
+        .request-card:hover .blood-badge {
+            background: var(--main-red);
+            color: white;
+        }
+
+        .blood-badge .type { font-size: 26px; font-weight: bold; }
+        .blood-badge .label { font-size: 11px; text-transform: uppercase; }
+
+        .info-group label { display: block; font-size: 12px; color: #888; margin-bottom: 4px; }
+        .info-group p { margin: 0; font-weight: bold; color: #333; }
+        .sub-text { font-size: 13px; color: #666; font-weight: normal !important; }
+
+        .urgency-tag {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .urgency-high { background: #ffebeb; color: var(--urgent-color); }
+        .urgency-medium { background: #fff8e1; color: #f57f17; }
+
+        /* زرار التبرع */
+        .view-btn {
+            background: var(--main-red);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(128, 0, 0, 0.2);
+        }
+        .view-btn:hover { 
+            background: #600000; 
+            color: white; 
+            transform: scale(1.02);
+            box-shadow: 0 6px 15px rgba(128, 0, 0, 0.3);
+        }
+
+        /* تنسيق الفلاتر */
+        .filters select {
+            border-radius: 10px;
+            border: 1px solid #eee;
+            padding: 10px 15px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .filters select:focus {
+            border-color: var(--main-red);
+            box-shadow: 0 0 0 0.2rem rgba(128, 0, 0, 0.1);
+            outline: none;
+        }
+        .filter-btn {
+            background: var(--main-red);
+            border-radius: 10px;
+            padding: 10px 25px;
+            font-weight: 600;
+            color: white;
+            border: none;
+            transition: 0.3s;
+        }
+        .filter-btn:hover { background: #600000; }
+
+        @media (max-width: 992px) {
+            .request-card {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+            .action-area { grid-column: span 2; }
+        }
+    </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+<link rel="stylesheet" href="dark.css">
+</head>
+<body>
+
+<main class="main-content container">
+    <div class="section-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold mb-1">Urgent Blood Requests</h2>
+            <p class="text-muted mb-0">Help save a life in Luxor or Cairo today.</p>
+        </div>
+        
+        <form class="filters d-flex gap-2" id="filterForm" action="Urgent.html" method="GET">
+            <select class="form-select-sm shadow-sm" name="location">
+                <option value="">All Cities</option>
+                <option value="Luxor">Luxor</option>
+                <option value="Cairo">Cairo</option>
+                <option value="Giza">Giza</option>
+            </select>
+            <select class="form-select-sm shadow-sm" name="blood_type">
+                <option value="">Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="O+">O+</option>
+                <option value="B+">B+</option>
+                <option value="AB-">AB-</option>
+            </select>
+            <button type="submit" class="filter-btn shadow-sm">
+                <i class="fas fa-filter me-2"></i>Filter
+            </button>
+        </form>
+    </div>
+
+    <div class="request-card shadow-sm">
+        <div class="blood-badge"><span class="type">O+</span><span class="label">Group</span></div>
+        <div class="info-group">
+            <label>Patient</label>
+            <p>Ahmed Mohamed</p>
+            <span class="sub-text"><i class="fas fa-hospital me-1"></i> Cairo University Hospital</span>
+        </div>
+        <div class="info-group">
+            <label>Location</label>
+            <p><i class="fas fa-map-marker-alt text-danger me-1"></i> Giza, Egypt</p>
+        </div>
+        <div class="info-group">
+            <label>Needed</label>
+            <p>2 Units</p>
+            <span class="sub-text text-muted">Posted 30 mins ago</span>
+        </div>
+        <div class="action-area text-center">
+            <span class="urgency-tag urgency-high"><i class="fas fa-fire me-1"></i> High (Urgent)</span>
+            <a href="request_details.html?id=101" class="view-btn">Donate Now</a>
+        </div>
+    </div>
+
+    <div class="request-card shadow-sm">
+        <div class="blood-badge"><span class="type">A-</span><span class="label">Group</span></div>
+        <div class="info-group">
+            <label>Patient</label>
+            <p>Sara Ali</p>
+            <span class="sub-text"><i class="fas fa-hospital me-1"></i> Dar El Fouad Hospital</span>
+        </div>
+        <div class="info-group">
+            <label>Location</label>
+            <p><i class="fas fa-map-marker-alt text-danger me-1"></i> Nasr City, Cairo</p>
+        </div>
+        <div class="info-group">
+            <label>Needed</label>
+            <p>1 Unit</p>
+            <span class="sub-text text-muted">Posted 1 hour ago</span>
+        </div>
+        <div class="action-area text-center">
+            <span class="urgency-tag urgency-high"><i class="fas fa-fire me-1"></i> High (Urgent)</span>
+            <a href="request_details.html?id=102" class="view-btn">Donate Now</a>
+        </div>
+    </div>
+
+    <div class="request-card shadow-sm">
+        <div class="blood-badge"><span class="type">B+</span><span class="label">Group</span></div>
+        <div class="info-group">
+            <label>Patient</label>
+            <p>Mohamed Hassan</p>
+            <span class="sub-text"><i class="fas fa-hospital me-1"></i> Ain Shams Hospital</span>
+        </div>
+        <div class="info-group">
+            <label>Location</label>
+            <p><i class="fas fa-map-marker-alt text-danger me-1"></i> Abbasia, Cairo</p>
+        </div>
+        <div class="info-group">
+            <label>Needed</label>
+            <p>3 Units</p>
+            <span class="sub-text text-muted">Posted 2 hours ago</span>
+        </div>
+        <div class="action-area text-center">
+            <span class="urgency-tag urgency-medium"><i class="fas fa-clock me-1"></i> Medium Priority</span>
+            <a href="request_details.html?id=103" class="view-btn">Donate Now</a>
+        </div>
+    </div>
+
+    <nav class="mt-5">
+        <ul class="pagination justify-content-center">
+            <li class="page-item disabled"><a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a></li>
+            <li class="page-item active"><a class="page-link" href="#" style="background-color: var(--main-red); border-color: var(--main-red);">1</a></li>
+            <li class="page-item"><a class="page-link" href="#" style="color: var(--main-red);">2</a></li>
+            <li class="page-item"><a class="page-link" href="#" style="color: var(--main-red);"><i class="fas fa-chevron-right"></i></a></li>
+        </ul>
+    </nav>
+</main>
+
+<script>
+    // كود لتحسين تجربة الفلاتر قبل ربط الباك إند
+    document.getElementById('filterForm').onsubmit = function(e) {
+        const city = this.location.value;
+        const blood = this.blood_type.value;
+        
+        console.log(`Filtering for: City=${city}, Blood=${blood}`);
+        // ملاحظة لبتوع الباك: هنا بيتم إرسال الطلب لجدول الحالات
+    };
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="darkmode.js"></script>
+<script src="forms.js"></script>
+<script src="back.js"></script>
+</body>
+</html>

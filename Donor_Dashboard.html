@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard | BloodLink</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { 
+            --main-red: #800000; 
+            --main-green: #28a745;
+            --dark-card: #242424; 
+            --bg-light: #f4f7f6;
+        }
+        
+        body { background-color: var(--bg-light); font-family: 'Segoe UI', sans-serif; transition: 0.3s; }
+        body.dark-theme { background-color: #1a1a1a; color: #eee; }
+        body.dark-theme .card { background-color: var(--dark-card); border: 1px solid #333; color: white; }
+        
+        /* Stats Cards */
+        .stat-card { border: none; border-radius: 15px; transition: 0.3s; border-left: 5px solid var(--main-red); }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        
+        /* Notification Items */
+        .notification-item { border-radius: 12px; border-left: 4px solid #ffc107; background: #fff; margin-bottom: 12px; transition: 0.3s; border: 1px solid rgba(0,0,0,0.05); }
+        body.dark-theme .notification-item { background: #2d2d2d; color: white; border-color: #444; }
+        .notification-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        
+        /* Buttons */
+        .btn-accept { background-color: var(--main-green); color: white; border-radius: 20px; border: none; transition: 0.3s; font-weight: 600; }
+        .btn-accept:hover { background-color: #218838; transform: scale(1.05); color: white; }
+        
+        .btn-decline { background-color: #f8d7da; color: #721c24; border-radius: 20px; border: none; transition: 0.3s; }
+        .btn-decline:hover { background-color: #f5c6cb; }
+
+        .btn-browse { border: 2px solid var(--main-red); color: var(--main-red); border-radius: 25px; font-weight: bold; transition: 0.3s; }
+        .btn-browse:hover { background: var(--main-red); color: white; }
+        
+        /* Table Styling */
+        .history-table th { font-size: 0.75rem; text-transform: uppercase; color: #6c757d; letter-spacing: 1px; }
+        .badge-completed { background-color: #e7f9ee !important; color: #28a745 !important; border: 1px solid #28a745; }
+        
+        /* Eligibility Gradient */
+        .eligibility-card { background: linear-gradient(45deg, #800000, #b30000); color: white; border: none; border-radius: 15px; position: relative; overflow: hidden; }
+        .eligibility-card::after { content: ''; position: absolute; top: -50%; right: -20%; width: 150px; height: 150px; background: rgba(255,255,255,0.1); border-radius: 50%; }
+    </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+</head>
+<body>
+
+<div id="header-placeholder"></div>
+
+<div class="container py-5">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-8">
+            <h2 class="fw-bold">Welcome back, Ahmed! ❤️</h2>
+            <p class="text-muted">You are a hero. Your last donation was 3 months ago.</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <button class="btn btn-outline-dark rounded-pill" onclick="toggleDarkMode()">
+                <i class="fas fa-moon me-2"></i> Dark Mode
+            </button>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card p-4 shadow-sm border-0" style="background: #fff1f1; border-radius: 15px;">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h5 class="fw-bold mb-1" style="color: var(--main-red);">Ready to save a life today?</h5>
+                        <p class="mb-0 text-muted small">Explore urgent blood requests in your area and volunteer to donate.</p>
+                    </div>
+                    <a href="requests.html" class="btn btn-browse px-4">Browse All Requests</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card stat-card p-4 shadow-sm">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-hand-holding-heart fa-3x text-danger me-3"></i>
+                    <div>
+                        <h4 class="mb-0 fw-bold">5</h4>
+                        <small class="text-muted">Total Donations</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card p-4 shadow-sm">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-heartbeat fa-3x text-success me-3"></i>
+                    <div>
+                        <h4 class="mb-0 fw-bold text-success">Ready</h4>
+                        <small class="text-muted">Eligibility Status</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card p-4 shadow-sm">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-award fa-3x text-warning me-3"></i>
+                    <div>
+                        <h4 class="mb-0 fw-bold">Silver</h4>
+                        <small class="text-muted">Donor Rank</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card p-4 shadow-sm mb-4 border-0">
+                <h5 class="fw-bold mb-4"><i class="fas fa-bell me-2 text-warning"></i> Recent Requests</h5>
+                
+                <div class="notification-item p-3 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <div>
+                            <h6 class="fw-bold mb-1">Luxor International Hospital</h6>
+                            <p class="small mb-0 text-muted">
+                                <i class="fas fa-map-marker-alt me-1"></i> East Bank, Luxor | 
+                                <span class="text-danger fw-bold"><i class="fas fa-clock me-1"></i> Urgent</span>
+                            </p>
+                        </div>
+                        <div class="mt-3 mt-md-0">
+                            <a href="request_details.html" class="btn btn-sm btn-accept px-4 me-2 text-decoration-none">View Case</a>
+                            <button class="btn btn-sm btn-decline px-4">Ignore</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-4 shadow-sm border-0">
+                <h5 class="fw-bold mb-4"><i class="fas fa-history me-2 text-primary"></i> Donation History</h5>
+                <div class="table-responsive">
+                    <table class="table history-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Hospital</th>
+                                <th>Blood Unit</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jan 15, 2026</td>
+                                <td class="fw-bold">Luxor General Hospital</td>
+                                <td>1 Unit</td>
+                                <td><span class="badge badge-completed px-3 rounded-pill">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Oct 10, 2025</td>
+                                <td class="fw-bold">Karnak Public Hospital</td>
+                                <td>1 Unit</td>
+                                <td><span class="badge badge-completed px-3 rounded-pill">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card eligibility-card p-4 mb-4 shadow">
+                <h6 class="fw-bold mb-3"><i class="fas fa-hourglass-half me-2"></i> Eligibility Progress</h6>
+                <div class="progress mb-2" style="height: 10px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                    <div class="progress-bar bg-white" style="width: 80%;"></div>
+                </div>
+                <small class="d-block mb-2">80% Progress to next donation</small>
+                <p class="small mb-0 opacity-75">You will be eligible to donate again in <b>18 days</b>.</p>
+            </div>
+
+            <div class="card p-4 shadow-sm mb-4 text-center border-0">
+                <h6 class="text-muted small mb-2 text-uppercase fw-bold">Donor Reward Points</h6>
+                <h2 class="fw-bold text-warning mb-1">1,250 <i class="fas fa-star ms-1"></i></h2>
+                <small class="text-muted">Redeem for health checkup vouchers</small>
+            </div>
+
+            <div class="card p-4 shadow-sm bg-danger text-white border-0" style="border-radius: 15px;">
+                <h5 class="mb-3"><i class="fas fa-info-circle me-2"></i> Health Tip</h5>
+                <p class="small mb-0">Stay hydrated and eat iron-rich foods like spinach and liver after your donation to recover faster!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-theme');
+    }
+</script>
+</body>
+</html>
